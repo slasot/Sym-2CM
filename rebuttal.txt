@@ -1,5 +1,5 @@
 
-We thank the reviewers for their effort and comments and suggestions - we'll 
+We thank the reviewers for their effort, comments and suggestions - we'll 
 take them all into account.
 
 In summary, the major reviewers' objections concern:
@@ -27,7 +27,7 @@ Q: l 476: what is e?
    l 481: The sentence starting with Wlog is unclear. I don't understand 
    what you mean by one-off.
 
-A: e is the poly bound on lengths of LPSes [2]; the claim of the sentence is that such an e exists.
+A: e is the poly bound on lengths of LPSes [2];
    one-off = single-use (inside some path t_i, not on any cycle c_i).
 
 
@@ -38,27 +38,16 @@ Q: At high level, the techniques are not particularly novel, but
    work carried out here is nontrivial
 
 A: Indeed, part of our technical contribution is to subtly adjust 
-   mathematical tools (eg. Sect.4). On the other hand the concept of 
-   target pumping (Lemma 9) is completely novel, and specific to 
-   symmetric VASS.
-
-   The reusability of the techniques is something we
-   have only recently thought about, and as such our paper does not
-   point this out. However, we make use of
-   two novel subclasses of semilinear sets:
-
-   - relations realizable by an (augmented) 1-CM, as used implicitly in Section 5,
-     are a novel subclass which is closed under transitive closure
-     (at the cost of not being closed under intersections).
-   - N-saturated sets, as used in Section 4, are a novel
-     subclass with the useful property that ascending chains
-     must be finite, which allows fixpoint computations to stabilize.
+   mathematical tools (eg. Sect.4). On the other hand we want to emphasise
+   novelty of target pumping (Lemma 9) which is specific to symmetric VASS,
+   and N-saturated sets (Sect.4) with the useful property that ascending chains
+   stabilise.
 
 Q: The motivation of the paper is not particularly strong [...] not 
    clear whether this model captures any natural system
 
 A: In our opinion, impact of model symmetry on complexity of decision 
-   problems seems a highly intriguing research question. We envisage 
+   problems seems a highly intriguing research question. We envision
    further research plan concerning partial symmetry, beyond just full 
    symmetry studied in this paper, that would presumably allow capturing 
    natural systems.
@@ -70,10 +59,11 @@ Q: I primarily find the question interesting because of the result that
    shows a sharp contrast to the conventional case, however I am not 
    sure I fully see the motivation of the model beyond this. 
 
-A: Even this single motivation is sufficient in our opinion: we deserve
-   knowing whether imposing symmetry on CM yields a Turing-complete model 
-   or not. 
-
+A: Studying symmetry seems a very natural research plan.
+   We find it surprising that symmetric 2-CM are neither Turing-complete,
+   nor easily shown to collapse to, eg, 1-CM. We find it also surprising
+   that unrestricted zero-tests do not make the model Turing-complete.
+   
 Q: I do not feel the paper does a good job of providing the key arguments 
    in the first 10 pages. In particular, while the key results and 
    structure are presented in section 3, there is little intuition 
@@ -85,7 +75,7 @@ A: We agree. Indeed, the key result is the proof of target pumping in
    Sect. 6, whose underlying ideas are not sufficiently explained beforehand.
    We propose to move Lemma 9 (target pumping) to the end of Sect.3,
    and add a (say, 1-page) subsection that would sketch the most important 
-   ideas behind the proof of Lemmas 6,7 and 9 and their inter-dependences.
+   ideas behind the proof of Lemmas 6,7 and 9 and their inter-dependencies.
 
 Q: While a complexity upper bound is shown, it would be good to have 
    a matching lower bound.
@@ -102,5 +92,5 @@ A: Absolutely, the status of symmetric 3-CM, and generally symmetric n-CM,
    these question, and conjecture decidability in Sect.1. It seems however
    that even the case of 3-CM is extremely demanding. We have some
    partial decidability results, but still do not know the full answer. 
-   We've looked at the Z3 cyclic group to establish some frontiers for
-   decidability, as the symmetric group n-CMs reduce to the cyclic Zn-CMs.
+   We've looked at the cyclic group Z3 to establish some frontiers for
+   decidability, as the symmetric n-CM reduce to the cyclic Zn-CM.

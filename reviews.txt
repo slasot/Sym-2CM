@@ -1,0 +1,242 @@
+ICALP 2027 - Track B Paper #222 Reviews and Comments
+===========================================================================
+Paper #222 Symmetric two-counter machines
+
+
+Review #222A
+===========================================================================
+
+Overall merit
+-------------
+4. Accept
+
+Reviewer expertise
+------------------
+2. Some familiarity
+
+Paper summary
+-------------
+This paper shows decidability of reachability of non-deterministic two-counter machines under a symmetry constraint: if there is a transition with an effect (a,b), then there is a similar transition with effect (b,a). Note that the symmetry constraint does not apply to zero-test. This problem is well-motivated: this model is an extension of symmetric 2-VASS, where symmetry causes a drop of complexity from Ackermann-complete to PSpace-complete. For two-counter machines, this paper shows that the complexity shift is even more dramatic, from Turing complete to elementary.
+
+The way the proof is explained is clear and elegant, though a bit too redundant sometimes: I feel like Section 3 (Outline of the proof) could be shorter and more to the point.
+
+Moreover, to show that symmetry is not a all-powerful constraint, this paper also prove undecidability for counter machines with 3 counters or more under a cyclic permutation symmetry constraint, by reduction from 2-counter machines.
+
+Overall, this paper solves elegantly a well-motivated problem (as a non-expert, I can't really evaluate how interesting the problem really is, nor how novel the proof ideas are). Therefore I recommand to accept.
+
+Comments for authors
+--------------------
+Here are a few comments for the authors:
+
+- l 67-68: Proof or citation missing for this claim.
+
+- You should tell your complexity result in the abstract and in/below Theorem 1, in order to make it more visible. Even though it is only an upper bound, it is still important.
+
+- I would advise to exchange sections 4 and 5, this way Lemma 9 would be closer to its proof. Either that, or restate Lemma 9 at the start of Section 6. Section 9 should be before Section 7.
+
+- l 304: non decreasing chain of -> non decreasing chain
+
+- l 312-313: hard to read
+
+- l 476: what is e? was it introduced before, or is this defined by this sentence?
+
+- Move the sentence in l 449-450 after defining source and target
+
+- l 458: add parenthesis around q(v);\rho to make it easier to read
+
+- l 481: The sentence starting with Wlog is unclear. I don't understand what you mean by one-off.
+
+- l 495: I think the 'claim' refers Lemma 9, but first time reading this sentence I thought I missed a subclaim inside the proof.
+
+
+
+Review #222B
+===========================================================================
+* Updated: Nov 17, 2026
+
+Overall merit
+-------------
+3. Weak accept
+
+Reviewer expertise
+------------------
+4. Expert
+
+Paper summary
+-------------
+The paper considers symmetric two-counter machines: these are two-counter machines where counter updates occur simultaneously on both counters, and whenever update (x,y) is available, then so is (y,x). Counter tests are per-counter.
+
+The main result of the paper is that reachability for these machines is decidable.
+An additional result is that for an extension to d counters, if only cyclic symmetry is required, then reachability is undecidable for d\ge 3.
+Technically (in broad strokes), the decidability result is obtained by splitting the reachability relation into three segments, each with a distinct behavior of the change in counter values between successive zero-tests of the other counter. Two segments induce high changes in counter values, and are shown to be "pumpable", whereas the middle segment keeps the counter within a small band, which allows for some pigeonhole argument.
+
+Comments for authors
+--------------------
+The technical contribution in this paper is fairly strong: proving decidability involves careful reasoning about cycles between successive zero tests. These include both pumping arguments, as well as reasoning about an induced 2-VASS, and the semilinearity of a certain relation. 
+At a high level, the techniques are not particularly novel, but as always -- the details are the important thing, and the mathematical work carried out here is nontrivial.
+It would be nice to know if there are any technical insights that can be lifted from this work to other settings. At a glance, this doesn't seem to be the case, but I may have missed some core idea.
+
+The motivation of the paper is not particularly strong. It mainly relies on the fact that a similar model was studied for VASS. It is not clear whether this model captures any natural system.
+
+Overall, I think this result would be of interest to the ICALP community, and can be accepted.
+
+Post-rebuttal edit:
+My opinion has not changed much: this is nice work, but of mild interest to the community. It is part of a large body of work that increases the resolution with which counter models are studied. I don't think this particular extension is of special interest.
+
+
+
+Review #222C
+===========================================================================
+* Updated: Nov 10, 2026, 5:27:36 AM EST
+
+Overall merit
+-------------
+3. Weak accept
+
+Reviewer expertise
+------------------
+3. Knowledgeable
+
+Paper summary
+-------------
+The paper considers symmetric 2-counter machines. These are machines in which, whenever there is an update which changes the counter by (x,y) then there is also the transition with (y,x) available. The zero tests are not symmetric and are for a specific counter (although one could make them symmetric by adding the opposing transition for free). 
+
+The paper shows that for these models, the reachability problem is decidable (although the algorithm has very high complexity). I primarily find the question interesting because of the result that shows a sharp contrast to the conventional case, however I am not sure I fully see the motivation of the model beyond this. The paper draws a comparison for VASS, where the symmetric case also makes the situation easier (dropping Ackerman to PSPACE).
+
+On the otherhand, for cyclic permutations of 3-counter machines (but not fully symmetric, which is left open), the problem is shown to be undecidable by reduction from (non-symmetric) 2-counter machines. 
+
+For the main result for symmetric 2-CM: The proof first breaks a run into segments between zero tests where the behaviour is VASS-like. Here we essentially forget which counter is which, and essentially track the counter that will not be zero at the end of the segment. There are three classes, segments where the non-zero counter will be much bigger (growing), similar, or much smaller (shrinking) than at the non-zero counter at start of the segments. Each of the three reachability relations is semilinear by standard results on 2-VASS. A run is then decomposed into three segments which are iterations of the various sub-run types, essentially some prefix, a middle which only uses the `similar' relation and a growth-free suffix. The central part is handled by analysis on 1 counter machines, while the image of the prefix on the starting state and pre-image of the suffix on the final state are shown to be semilinear through saturation and pumping arguments.
+
+Comments for authors
+--------------------
+I do not feel the paper does a good job of providing the key arguments in the first 10 pages. In particular, while the key results and structure are presented in section 3, there is little intuition of how section 5 and 6 will work before 10 pages. There are both of the fundamental sections, and this is especially relevant for Lemma 9 proven in section 6 which is fundamental to the argument.
+
+While I have not verified the details, I find the overall argument to be plausible. The techniques used are reasonably standard from the vector addition systems, including directly using semilinear reachability relations and using pumping and saturation arguments. However, the results are cleverly composed to make a relatively interesting result. While a complexity upper bound is shown, it would be good to have a matching lower bound. Given reachability is already undecidable for 2-CM it does seem reasonable to focus on this case first, however given the 2-counter case is decidable it is natural to ask for 3 counters, but the papers extension to 3-CM focuses on a different group structure to the main body.
+
+In my opinion, this is publishable at a good venue, but does not rise to the level of ICALP. 
+
+
+----
+
+Minor comments while reading the paper
+
+Avoid language such as 'immense drop', 'dramatic impact' which sensationalise the results. 
+
+242 Maybe you need a sentence here to remind the reader what is Theorem 1. It starts rather abruptly. In fact, maybe it's too soon to say it is the proof, rather you're really starting with formulating Theorem 1 using semilinear sets.
+
+281 since \implies is used as notation for the run, the actual implication would be better written out like in lemma 9 with `if this then that'.
+
+354/355 Opening quotes should be done `with backticks'.
+
+477 the the
+
+
+
+Response by Author [Sławomir Lasota <s.lasota@uw.edu.pl>] (645 words)
+---------------------------------------------------------------------------
+
+We thank the reviewers for their effort, comments and suggestions - we'll 
+take them all into account.
+
+In summary, the major reviewers' objections concern:
+
+1) insufficient motivation (#B,#C).
+2) structure of the paper - insufficient explanation of main concepts 
+    in the 10-page prefix (#C).
+
+Our response:
+
+1) We think that studying symmetry is of fundamental relevance. 
+     It is in fact quite surprising that we do not know yet if the so natural 
+     restriction on CM, namely counter symmetry, yields a Turing-complete model!
+2) We agree, and propose an improvement.
+
+
+Review #A:
+
+A: We appreciate the final evaluation: 
+   "this paper solves elegantly a well-motivated problem". 
+
+Q: l 476: what is e? 
+   l 481: The sentence starting with Wlog is unclear. I don't understand 
+   what you mean by one-off.
+
+A: e is the poly bound on lengths of LPSes [2];
+    one-off = single-use (inside some path t_i, not on any cycle c_i).
+
+
+Review #B:
+
+Q: At high level, the techniques are not particularly novel, but 
+    as always the details are the important thing, and the mathematical 
+    work carried out here is nontrivial
+
+A: Indeed, part of our technical contribution is to subtly adjust 
+    mathematical tools (eg. Sect.4). On the other hand we want to emphasise
+    novelty of target pumping (Lemma 9) which is specific to symmetric VASS,
+    and N-saturated sets (Sect.4) with the useful property that ascending chains
+    stabilise.
+
+Q: The motivation of the paper is not particularly strong [...] not 
+    clear whether this model captures any natural system
+
+A: In our opinion, impact of model symmetry on complexity of decision 
+    problems seems a highly intriguing research question. We envision
+    further research plan concerning partial symmetry, beyond just full 
+    symmetry studied in this paper, that would presumably allow capturing 
+    natural systems.
+
+
+Review #C:
+
+Q: I primarily find the question interesting because of the result that 
+    shows a sharp contrast to the conventional case, however I am not 
+    sure I fully see the motivation of the model beyond this. 
+
+A: Studying symmetry seems a very natural research plan.
+    We find it surprising that symmetric 2-CM are neither Turing-complete,
+    nor easily shown to collapse to, eg, 1-CM. We find it also surprising
+    that unrestricted zero-tests do not make the model Turing-complete.
+   
+Q: I do not feel the paper does a good job of providing the key arguments 
+    in the first 10 pages. In particular, while the key results and 
+    structure are presented in section 3, there is little intuition 
+    of how section 5 and 6 will work before 10 pages. There are both 
+    of the fundamental sections, and this is especially relevant for 
+    Lemma 9 proven in section 6 which is fundamental to the argument.
+
+A: We agree. Indeed, the key result is the proof of target pumping in 
+    Sect. 6, whose underlying ideas are not sufficiently explained beforehand.
+    We propose to move Lemma 9 (target pumping) to the end of Sect.3,
+    and add a (say, 1-page) subsection that would sketch the most important 
+    ideas behind the proof of Lemmas 6,7 and 9 and their inter-dependencies.
+
+Q: While a complexity upper bound is shown, it would be good to have 
+    a matching lower bound.
+
+A: Establishing tight complexity seems very challenging. We would 
+    rather believe that the upper bound may be significantly improved, 
+    maybe even to PSPACE.
+
+Q: it is natural to ask for 3 counters, but the papers extension to 
+    3-CM focuses on a different group structure to the main body.
+
+A: Absolutely, the status of symmetric 3-CM, and generally symmetric n-CM, 
+    is a very intriguing and natural question. We would love to answer 
+    these question, and we conjecture decidability in Sect.1. It seems however
+    that even the case of 3-CM is extremely demanding. We have some
+    partial decidability results, but still do not know the full answer. 
+    We've looked at the cyclic group Z3 to establish some frontiers for
+    decidability, as the symmetric n-CM reduce to the cyclic Zn-CM.
+
+
+
+Comment @A1 by Reviewer B
+---------------------------------------------------------------------------
+## Meta-Review
+We thank the authors for their response.
+While the reviewers agree that symmetric counter systems are natural in the sense that their definition takes a natural restriction and places it on top of counter machines, it is not clear that the resulting model is of inherent interest, either as a modelling tool or as a source for eliciting novel techniques.
+The technical contribution is also fairly interesting and involves clever arguments, but its novelty is in careful details rather than the approach. 
+Overall the paper clearly has merit, but falls somewhat short of the ICALP bar.
+
+The reviews recommend some presentation suggestions, specifically placing the key technical arguments more prominently.
